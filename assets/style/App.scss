@@ -1,2 +1,37 @@
-// 앱 전역 스타일
-// 필요한 스타일을 여기에 추가하세요.
+
+$primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+$mine-gradient: linear-gradient(175deg, hsl(270, 20%, 98%), hsl(235, 89%, 90%));
+$primary-color: #667eea;
+$secondary-color: #764ba2;
+$text-dark: #2d3748;
+$text-gray: #718096;
+$bg-light: #f8f9fa;
+$bg-white: #ffffff;
+$white: #ffffff;
+
+$border-radius-sm: 0.5rem;
+$border-radius-md: 1rem;
+$border-radius-lg: 2rem;
+
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 3rem;
+$spacing-xl: 6rem;
+
+$breakpoint-mobile: 768px;
+
+$accent-color: #007bff;
+$text-primary: #212529;
+$text-secondary: #6c757d;
+$text-muted: #adb5bd;
+
+$border-color: #dee2e6;
+$border-radius: 8px;
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+$shadow-card: 0 4px 20px -4px hsl(260 50% 50% / 0.15);
+$shadow-hover: 0 8px 30px -8px hsl(260 50% 50% / 0.25);
+$transition: all 0.2s ease-in-out;
+
+
+$gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(250 20% 98%));

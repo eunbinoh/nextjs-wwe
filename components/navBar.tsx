@@ -1,33 +1,62 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation' 
-import { Menubar,MenubarMenu } from "@/components/ui/menubar"
-
+import { usePathname, useRouter } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import '../app/globals.css'
 
 export default function NavBar() {
-  const pathname = usePathname()  // 활성 링크 표시용
+  const pathname = usePathname()
+  const router = useRouter()
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50)
+    }
+
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const navItems = [
+    { id: 'home', label: 'HOME', href: '/' },
+    { id: 'trade', label: 'TRADE', href: '/items' },
+    { id: 'post', label: 'POST', href: '/post' },
+    { id: 'mine', label: 'MINE', href: '/mine' },
+  ]
 
   return (
-    <nav>
-      <Menubar className="border-none gap-4 h-20 px-10">
-        <MenubarMenu>
-          <Link href="/" className={`text-blue-500 hover:text-blue-600 active:text-blue-700 cursor-pointer ${pathname === '/' ? 'active' : ''}`}>
-            HOME
-          </Link>
-        </MenubarMenu> 
-        <MenubarMenu>
-          <Link href="/items" className={`text-blue-500 hover:text-blue-600 active:text-blue-700 cursor-pointer ${pathname === '/items' ? 'active' : ''}`}>
-            TRADE
-          </Link>
-        </MenubarMenu>
-        <MenubarMenu>
-          <Link href="/post" className={`text-blue-500 hover:text-blue-600 active:text-blue-700 cursor-pointer ${pathname === '/post' ? 'active' : ''}`}>POST</Link>
-        </MenubarMenu>
-        <MenubarMenu>
-          <Link href="/mine" className={`text-blue-500 hover:text-blue-600 active:text-blue-700 cursor-pointer ${pathname === '/mine' ? 'active' : ''}`}>MINE</Link>
-        </MenubarMenu>
-      </Menubar>
-    </nav>
+    <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
+      <div className="nav-container">
+        <div 
+          className="logo" 
+          onClick={() => router.push('/')}
+          style={{ cursor: 'pointer' }}
+        >
+          <span className="logo-icon">💧</span>
+          <span className="logo-text">Water Water ex</span>
+        </div>
+        
+        <nav>
+          <ul className="nav-menu">
+            {navItems.map((item) => (
+              <li key={item.id}>
+                <Link href={item.href} className={`menu-text ${pathname === item.href ? 'active' : ''}`}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        
+        <button 
+          className="login-button"
+          onClick={() => router.push('/items')}
+        >
+          LOGIN
+        </button>
+      </div>
+    </header>
   )
 }

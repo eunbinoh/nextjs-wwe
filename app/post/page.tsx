@@ -4,7 +4,7 @@ import { useState } from 'react'
 import post from '../../data/post'
 import { Card as CardUI, CardContent } from '@/components/ui/card'
 import Image from 'next/image'
-import '../globals.css'
+import '@/assets/style/post.scss'
 
 export default function Post() {
   const [posts, setPosts] = useState<any[]>(post);
@@ -13,8 +13,7 @@ export default function Post() {
     <div className="post-container">
       {posts.map((p: any) => {
         return (
-          <CardUI key={p.id}>
-            <CardContent>
+          <CardUI className="border-none" key={p.id}>
               <div key={p.id} className="posts">
                 <div className="posts-contents">
                   <div className="posts-contents-header">
@@ -33,9 +32,9 @@ export default function Post() {
                     <div className="posts-img">
                       {p.imgFile === '' ? (
                         <Image
-                          width={100}
+                          width={50}
                           height={50}
-                          className="no-Image" 
+                          className="no-image" 
                           src="/assets/icon/photo.svg" 
                           alt="No Image" 
                           loading="lazy"
@@ -60,7 +59,6 @@ export default function Post() {
                   </div>
                 </div>
               </div>
-            </CardContent>
           </CardUI>
         );
       })}

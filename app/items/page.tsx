@@ -11,8 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Card as CardUI, CardContent } from '@/components/ui/card'
-import '../globals.css'
+import '@/assets/style/items.scss'
 
 interface ItemProps {
   item: {
@@ -34,15 +33,7 @@ export default function Items() {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('NEW');
   const [loading, setLoading] = useState<boolean>(false);
-  const [isItemTradeModalOpen, setIsItemTradeModalOpen] = useState<boolean>(false);
-  const [targetItem, setTargetItem] = useState<any>(null);
-
-  const openItemTradeModalToggle = (isOpen?: boolean, item?: any) => {
-    isOpen ? setIsItemTradeModalOpen(true) : setIsItemTradeModalOpen(false);
-    if(item) setTargetItem(item);
-  };
-
-  
+  const [selectedCategory, setSelectedCategory] = useState<string>(cates[0]?.value || '');
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
@@ -52,7 +43,13 @@ export default function Items() {
     setSortBy(sortType);
   };
 
-  const handleCategoryChange = (selectedOption: any) => {
+  const handleCategoryChange = (value: string) => {
+    setSelectedCategory(value);
+  };
+
+  const openItemTradeModalToggle = (item: any) => {
+    console.log('Open modal for:', item);
+    // TODO: 모달 구현
   };
 
   return (
@@ -60,14 +57,16 @@ export default function Items() {
       <div className="filter-box">
         <span>CATEGORY</span>
 
-        <Select value={cates[0]} onValueChange={handleCategoryChange}>
+        <Select value={selectedCategory} onValueChange={handleCategoryChange}>
           <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Theme" />
+            <SelectValue placeholder="카테고리 선택" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
               {cates.map((cate) => (
-                <SelectItem key={cate.value} value={cate.value}>{cate.label}</SelectItem>
+                <SelectItem key={cate.value} value={cate.value}>
+                  {cate.label}
+                </SelectItem>
               ))}
             </SelectGroup>
           </SelectContent>
@@ -123,7 +122,12 @@ export default function Items() {
             ))
           ) : items.length > 0 ? (
             items.map((x, i) => (
-              <Card item={x} key={x.itemId || i} i={i + 1} onClick={() => openItemTradeModalToggle(true, x)}/>
+              <Card 
+                item={x} 
+                key={x.itemId || i} 
+                i={i + 1} 
+                onClick={() => openItemTradeModalToggle(x)}
+              />
             ))
           ) : (
             <div className="empty-state">
@@ -136,8 +140,6 @@ export default function Items() {
           )}
         </div>
       </div>
-      
-      {/* <TradeItemModal isOpen={(isItemTradeModalOpen)} onClose={() => setIsItemTradeModalOpen(false)} tradeItem={targetItem} /> */}
     </div>
   );
 }
@@ -156,43 +158,38 @@ function Card({ item, i, onClick }: ItemProps) {
   };
 
   return (
-    <CardUI>
-      <CardContent>
-        <div 
-          className="item-card" 
-          role="button"
-          tabIndex={0}
-          onClick={onClick}
-        >
-          <img 
-            src={`/assets/images/${item.itemImg}`} 
-            alt={item.itemNm}
-            onError={handleImageError}
-            loading="lazy"
-          />
-          
-          <div className="card-title">
-            <span title={item.itemNm}>
-              {getDisplayTitle(item.itemNm)}
-            </span>
-          </div>
-          
-          <div className="card-row2">
-            <span title={item.owner}>{item.owner}</span>
-            <div style={{ display: 'flex', gap: '8px' }}>
-              <span>🤍{item.liker?.length || 0}</span>
-              <span>❤ {item.buyHoper?.length || 0}</span>
-            </div>
-          </div>
-          
-          <div className="card-row3">
-            <span title={item.itemDesc}>
-              {getDisplayDescription(item.itemDesc)}
-            </span>
-          </div>
+    <div 
+      className="item-card" 
+      role="button"
+      tabIndex={0}
+      onClick={onClick}
+    >
+      <img 
+        src={`/assets/images/${item.itemImg}`} 
+        alt={item.itemNm}
+        onError={handleImageError}
+        loading="lazy"
+      />
+      
+      <div className="card-title">
+        <span title={item.itemNm}>
+          {getDisplayTitle(item.itemNm)}
+        </span>
+      </div>
+      
+      <div className="card-row2">
+        <span title={item.owner}>{item.owner}</span>
+        <div style={{ display: 'flex', gap: '8px' }}>
+          <span>🤍{item.liker?.length || 0}</span>
+          <span>❤ {item.buyHoper?.length || 0}</span>
         </div>
-        
-      </CardContent>
-    </CardUI>
+      </div>
+      
+      <div className="card-row3">
+        <span title={item.itemDesc}>
+          {getDisplayDescription(item.itemDesc)}
+        </span>
+      </div>
+    </div>
   );
 }

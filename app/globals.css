@@ -6,6 +6,10 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --primary-text-color: #667eea;
+  --primary-text-color-hover: rgba(174, 179, 238, 0.791);
+  --primary-text-color-active: #3f5de3;
 }
 
 @theme inline {
@@ -23,31 +27,82 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+  'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  padding: 1rem 0;
+  transition: all 0.3s ease;
+
+  &.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .nav-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+
+    @media (max-width: 540px) {
+      padding: 0 1rem;
+      height: 30px;
+    }
+  }
+
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-text-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    .logo-icon {
+      font-size: 2rem;
+    }
+
+    .logo-text {
+      @media (max-width: 540px) {
+        display: none;
+      }
+    }
+  }
+
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+
+    .menu-text {
+      text-decoration: none;
+      color: var(--primary-text-color);
+      font-weight: 500;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: var(--primary-text-color-hover);
+      }
+      &.active {
+        color: var(--primary-text-color-active);
+      }
+    }
+  }
 }
 
 .main-content {
   min-height: calc(100vh - 60px); 
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.home-container {
-  background: linear-gradient(175deg, #faf9fb, #cfd3fc);
-  padding: 20px 40px;
-  color: var(--foreground);
-}
-.mine-container {
-  padding: 20px 40px;
-  color: var(--foreground);
-}
-.item-container {
-  padding: 20px 40px;
-  color: var(--foreground);
-}
-.post-container {
-  padding: 20px 40px;
-  color: var(--foreground);
 }

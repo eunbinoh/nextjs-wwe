@@ -7,6 +7,7 @@ import {
   Card as CardUI,
   CardContent,
 } from "@/components/ui/card"
+import '@/assets/style/mine.scss'
 // import ItemDetailModal from '@/components/ItemDetailModal'
 // import ItemRegistModal from '@/components/ItemRegistModal'
 // import PostRegistModal from '@/components/PostRegistModal'
@@ -63,8 +64,7 @@ export default function Mine() {
 
   return (
     <div className="mine-container">
-      <div className="container-left"></div>
-      <div className="container-right">
+      <div className="container-context">
         <div className="filter-box">
           <div className="filter-buttons">
             <button 
@@ -178,8 +178,7 @@ type CardProps = {
 
 function Card({ type, item, onClick }: CardProps) {
   return (
-    <CardUI>
-      <CardContent>
+    <CardUI className="border-none">
         <div className="item-card" onClick={onClick}>
           <div className="card-image">
             <img 
@@ -201,7 +200,6 @@ function Card({ type, item, onClick }: CardProps) {
             </div>
           </div>
         </div>
-      </CardContent>
     </CardUI>
   )
 }

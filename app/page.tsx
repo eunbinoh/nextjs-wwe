@@ -1,17 +1,21 @@
 'use client'  
-import { useRouter } from 'next/navigation' 
 import './globals.css'
+import '@/assets/style/home.scss'
+import { useRouter } from 'next/navigation' 
+import { Button } from '@/components/ui/button';
 
 interface Feature {
   icon: string;
   title: string;
-  description: string;
+  description1: string;
+  description2: string;
 }
 
 interface Step {
   number: number;
   title: string;
-  description: string;
+  description1: string;
+  description2: string;
 }
 
 export default function Home() {
@@ -21,17 +25,20 @@ export default function Home() {
     {
       icon: '🔒',
       title: 'Safe Exchange',
-      description: '검증된 사용자와의 안전한 거래를 통해 믿을 수 있는 교환을 보장받는 시스템',
+      description1: `검증된 사용자와의 안전한 거래를 통해`,
+      description2: `믿을 수 있는 교환을 보장받는 시스템`,
     },
     {
       icon: '🌱',
       title: 'Save Earth',
-      description: '일회성으로 버려지는 물건을 줄이고 무분별한 자원 소비를 되살려 환경을 보호하는 운동',
+      description1: `일회성으로 버려지는 물건을 줄이고`,
+      description2: `무분별한 자원 소비를 줄여 환경을 보호하는 운동`,
     },
     {
       icon: '💰',
       title: 'Save Money',
-      description: '나에게 필요없는 물건으로 필요한 다른 물건을 얻을 수 있는 재생산적 화폐 시장 운동',
+      description1: `무쓸모 물건으로 필요템을 얻는`,
+      description2: `재생산적 화폐 시장 운동`,
     },
   ];
 
@@ -39,17 +46,20 @@ export default function Home() {
     {
       number: 1,
       title: '아이템 등록',
-      description: '내가 가진 물건의 사진과 설명을 등록하고 맞교환 희망하는 물건을 제시하세요.',
+      description1: '내가 가진 물건의 사진과 설명을 등록하고 ',
+      description2: '맞교환 희망하는 물건을 제시하세요.',
     },
     {
       number: 2,
       title: '트레이드',
-      description: '교환을 희망하는 대상의 물건을 볼 수 있고, 호스트에게 직접 교환을 제안할 수 있어요.',
+      description1: '교환을 희망하는 대상의 물건을 볼 수 있고,',
+      description2: '호스트에게 직접 교환을 제안할 수 있어요.',
     },
     {
       number: 3,
       title: '포스트',
-      description: '내 아이템의 특별한 사연, 스토리가 있다면 공유하고 어필해보세요.',
+      description1: '내 아이템의 특별한 사연, 스토리가 있다면 ',
+      description2: '공유하고 어필해보세요.',
     },
   ];
 
@@ -68,23 +78,27 @@ export default function Home() {
               필요 없는 물건을 원하는 물건으로 바꿔보세요.<br />
               새로운 구매와 소비의 패러다임을 경험하세요.
             </p>
-            <div className="hero-buttons">
-              <button 
+            <div>
+              <Button
+                variant="default"
+                size="lg"
                 className="btn-primary"
                 onClick={() => router.push('/mine')}  
               >
                 아이템 등록하기
-              </button>
-              <button 
+              </Button>
+              <Button
+                variant="secondary"
+                size="lg"
                 className="btn-secondary"
                 onClick={() => router.push('/items')}
               >
                 아이템 둘러보기
-              </button>
+              </Button>
             </div>
           </div>
           <div className="hero-visual">
-            <div className="exchange-animation">
+            <div className="inline-flex">
               {exchangeItems.map((item, index) => (
                 <div 
                   key={index} 
@@ -112,7 +126,8 @@ export default function Home() {
               <div key={index} className="feature-card">
                 <div className="feature-icon">{feature.icon}</div>
                 <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
+                <p>{feature.description1}</p>
+                <p>{feature.description2}</p>
               </div>
             ))}
           </div>
@@ -129,7 +144,8 @@ export default function Home() {
               <div key={index} className="step">
                 <div className="step-number">{step.number}</div>
                 <h3>{step.title}</h3>
-                <p>{step.description}</p>
+                <p>{step.description1}</p>
+                <p>{step.description2}</p>
               </div>
             ))}
           </div>
